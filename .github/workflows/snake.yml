@@ -1,0 +1,41 @@
+# Draws the snake robot from my contribution calendar and saves it on the "output" branch.
+# Runs every day, after a change to the studio, or by hand from the Actions tab.
+name: Draw the snake robot
+
+on:
+  schedule:
+    - cron: "40 2 * * *"
+  push:
+    branches: [main]
+    paths: ["studio/**", ".github/workflows/snake.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snake
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install fonttools brotli
+      - run: python studio/snake.py drawings
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save the drawings on the output branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cd drawings
+          git init -q -b output
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Draw the snake robot"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output

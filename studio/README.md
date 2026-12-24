@@ -1,6 +1,8 @@
 # How the header works
 
-The robot in the [header](../README.md) is one SVG file. It has no script and no pictures inside. A Python program plans what the robot does, solves its joint angles and writes them into the file as keyframes.
+This page explains the robot in the [header](../README.md), then the [portrait](#the-portrait) and the [snake robot](#the-snake-robot).
+
+The header is one SVG file. It has no script and no pictures inside. A Python program plans what the robot does, solves its joint angles and writes them into the file as keyframes.
 
 ## From a name to joint angles
 
@@ -35,6 +37,16 @@ There are two solutions, and the arm uses the one with its elbow on the right. T
 
 After writing, the arm puts the pen into its stand and moves a stack of three blocks to the other pallet and back. Each pass takes 9.3 seconds. That is the palletizing cycle time I reached on a real Mitsubishi RV-8CRL robot cell, down from 11.0 seconds.
 
+## The portrait
+
+A photo becomes a grid of about 3,800 dots, and the size of each dot follows the brightness of the photo. On light pages the dots are the shadows. On dark pages they are the highlights, because a dark sheet turns the picture inside out. A row appears when the print head passes it, so the print takes 7 seconds.
+
+## The snake robot
+
+The snake crosses my last 26 weeks on GitHub and eats every day with a contribution. A breadth-first search finds its way from one day to the next and keeps it off its own body wherever that is possible. Every module repeats the path of the head. Engineers call this "follow the leader", and real snake robots use it to move through pipes.
+
+A [GitHub Action](../.github/workflows/snake.yml) draws it again every day and saves it on the `output` branch.
+
 ## Details that are easy to miss
 
 - **Light, dark and phone.** GitHub rewrites every image rule that mentions the color scheme when a visitor forces a theme. A dark phone picture would then also show on desktops. So the phone picture comes first, has no color rule, and switches its own colors.
@@ -44,7 +56,7 @@ After writing, the arm puts the pen into its stand and moves a stack of three bl
 ## Build it
 
 ```bash
-pip install fonttools brotli
+pip install fonttools brotli pillow
 python studio/build.py
 ```
 
@@ -54,9 +66,11 @@ All words are in [`content.py`](content.py). The program stops if a text no long
 |:--|:--|
 | [`arm.py`](arm.py) | Path planning, inverse kinematics, keyframes and the accuracy check |
 | [`header.py`](header.py) | The animated header |
+| [`portrait.py`](portrait.py) | The printed portrait and the list of tools |
+| [`snake.py`](snake.py) | The snake robot |
 | [`cards.py`](cards.py) | Project cards and buttons |
 | [`scenes.py`](scenes.py), [`repos.py`](repos.py) | Pictures for my other repositories |
 | [`lettering.py`](lettering.py) | Text to outlines, with kerning |
 | [`theme.py`](theme.py) | Colors and shared shapes |
 
-Lettering: [Space Grotesk](https://github.com/floriankarsten/space-grotesk) by Florian Karsten, [SIL Open Font License](fonts/OFL.txt).
+Tool icons: [Simple Icons](https://simpleicons.org) (CC0). Lettering: [Space Grotesk](https://github.com/floriankarsten/space-grotesk) by Florian Karsten, [SIL Open Font License](fonts/OFL.txt).

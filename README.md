@@ -2,7 +2,7 @@
   <picture>
     <source media="(max-width: 600px)" srcset="assets/header-mobile.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img src="assets/header-light.svg" width="100%" alt="Sai Sumedh P, robotics and automation engineering student. I take machines from CAD and simulation to working hardware. 15% faster palletizing on a real 6-axis robot cell. 0.207 mm tool center point error after calibration. Top 2 of 1,400+ teams at NitiQuest 2026. Based in Bangalore, India. Open to internships worldwide. In the drawing, a robot arm writes the name and then stacks blocks.">
+    <img src="assets/header-light.svg" width="100%" alt="Sai Sumedh P, robotics and automation engineering student. I take machines from CAD and simulation to working hardware. Top 2 of 1,400+ teams at NitiQuest 2026. 2nd place at the ICSRF 2025 Hackathon, with an INR 50,000 grant. 1st prize at the Amrita University Hackathon. Based in Bangalore, India. Open to internships worldwide. In the drawing, a robot arm writes the name and then stacks blocks.">
   </picture>
 </a>
 
@@ -16,6 +16,12 @@
   <a href="https://www.linkedin.com/in/sai-sumedh-pedarla/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-linkedin-dark.svg"><img src="assets/button-linkedin-light.svg" height="42" alt="LinkedIn"></picture></a>
   <a href="mailto:saisumedhpedarla@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-email-dark.svg"><img src="assets/button-email-light.svg" height="42" alt="Email me"></picture></a>
 </p>
+
+<p align="center"><picture>
+  <source media="(max-width: 600px)" srcset="assets/portrait-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/portrait-dark.svg">
+  <img src="assets/portrait-light.svg" width="100%" alt="A print head prints my portrait dot by dot. Next to it, what I work with. Robotics: ROS 2, OpenCV, Gazebo, MELFA-BASIC, RT ToolBox3, kinematics and dynamics. Programming: Python, C++, C, NumPy, pandas, scikit-learn, Git. Control: MATLAB, Simulink, PID tuning, hydraulics, electro-pneumatics, CODESYS (learning). Mechanical: Fusion 360, AutoCAD, MSC Adams, 3D printing, design for manufacture. Embedded: Arduino, Raspberry Pi, ARM Cortex-M, motor drivers, sensor integration.">
+</picture></p>
 
 | Looking for | An internship in robotics or automation. Open to relocating anywhere |
 |:--|:--|
@@ -42,21 +48,17 @@
 | **Crop leaf disease detection** | Finds leaf disease in plant photos and recommends a treatment. | Python, OpenCV |
 | **Diesel engine, reverse engineered** | A real Tata 207 piston and crank assembly, measured and rebuilt as an animated CAD model. | AutoCAD, Fusion 360 |
 
-## Toolbox
-
-| Area | Tools |
-|:--|:--|
-| **Robotics** | ROS 2, Gazebo, Mitsubishi MELFA-BASIC, RT ToolBox3, OpenCV, robot kinematics and dynamics |
-| **Programming** | Python (NumPy, pandas, scikit-learn), C, C++, MATLAB, Git |
-| **Control** | Simulink, PID tuning, electro-pneumatics, hydraulics, PLC programming in CODESYS (learning) |
-| **Mechanical** | Fusion 360, AutoCAD, MSC Adams, design for manufacture, 3D printing (FDM and SLA) |
-| **Embedded** | Arduino, Raspberry Pi, ARM Cortex-M, sensors and motor drivers |
-
 ## Recognition
 
 - **Top 2 of 1,400+ teams, NitiQuest 2026.** A national pitching challenge with teams from 400+ campuses. Also won Best Idea in Automation and Robotics, for a farming rover offered as a service.
 - **2nd place, ICSRF 2025 Hackathon.** An INR 50,000 grant for a medical kiosk. I led the CAD and the 3D-printed prototype.
 - **1st prize, Amrita Vishwa Vidyapeetham Hackathon,** in technical innovation.
 - **INSPIRE-MANAK Award.** A Government of India innovation grant for automatic high-beam control in headlights.
+
+<p align="center"><br><picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/sai-sumedh-p/sai-sumedh-p/output/snake-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sai-sumedh-p/sai-sumedh-p/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/sai-sumedh-p/sai-sumedh-p/output/snake-light.svg" width="100%" alt="My recent GitHub contributions, day by day. A snake robot moves over the calendar and eats them.">
+</picture></p>
 
 <p align="center"><br><b>Building robots? I'd like to help.</b><br><a href="mailto:saisumedhpedarla@gmail.com">saisumedhpedarla@gmail.com</a></p>

@@ -5,6 +5,7 @@ from pathlib import Path
 import arm
 import cards
 import header
+import portrait
 import theme
 from content import BUTTONS, CARDS
 
@@ -27,7 +28,9 @@ def main(folder):
                   f"largest tool error {max(worst):.2f} px (writing) / {worst[1]:.2f} px (loop), "
                   f"fastest joint {max(fastest[0].values()):.0f} deg/s")
 
+    (folder / "portrait-mobile.svg").write_text(portrait.build(True, theme.both()), encoding="utf-8")
     for theme_name, colors in (("light", theme.rules(theme.LIGHT)), ("dark", theme.rules(theme.DARK))):
+        (folder / f"portrait-{theme_name}.svg").write_text(portrait.build(False, colors, theme_name == "dark"), encoding="utf-8")
         for name, art, *words in CARDS:
             (folder / f"card-{name}-{theme_name}.svg").write_text(cards.card(colors, getattr(cards, art), *words), encoding="utf-8")
         for name, label, icon, first in BUTTONS:

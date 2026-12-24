@@ -5,9 +5,10 @@ ROLE = "Robotics and automation engineering student"
 TAGLINE = "I take machines from CAD and simulation to working hardware."
 
 FACTS = [
-    ("15% faster", "palletizing on a real", "6-axis robot cell"),
-    ("0.207 mm", "tool center point error", "after calibration"),
-    ("Top 2", "of 1,400+ teams at", "NitiQuest 2026"),
+    # figure, line one, line two
+    ("Top 2", "of 1,400+ teams,", "NitiQuest 2026"),
+    ("2nd place", "ICSRF 2025 Hackathon,", "INR 50,000 grant"),
+    ("1st prize", "Amrita University", "Hackathon"),
 ]
 
 STRIP = [
@@ -36,4 +37,19 @@ BUTTONS = [
     ("resume", "Resume", "page", False),
     ("linkedin", "LinkedIn", "people", False),
     ("email", "Email me", "mail", False),
+]
+
+SKILLS_TITLE = "What I work with"
+SKILLS = [
+    # group, then (icon or None, name): the same list as on the portfolio
+    ("Robotics", [("ros", "ROS 2"), ("opencv", "OpenCV"), (None, "Gazebo"), ("mitsubishi", "MELFA-BASIC"),
+                  ("mitsubishi", "RT ToolBox3"), (None, "Kinematics and dynamics")]),
+    ("Programming", [("python", "Python"), ("cplusplus", "C++"), ("c", "C"), ("numpy", "NumPy"), ("pandas", "pandas"),
+                     ("scikitlearn", "scikit-learn"), ("git", "Git")]),
+    ("Control", [(None, "MATLAB"), (None, "Simulink"), (None, "PID tuning"), (None, "Hydraulics"),
+                 (None, "Electro-pneumatics"), (None, "CODESYS (learning)")]),
+    ("Mechanical", [("autodesk", "Fusion 360"), ("autodesk", "AutoCAD"), (None, "MSC Adams"),
+                    (None, "3D printing"), (None, "Design for manufacture")]),
+    ("Embedded", [("arduino", "Arduino"), ("raspberrypi", "Raspberry Pi"), ("arm", "ARM Cortex-M"),
+                  (None, "Motor drivers"), (None, "Sensor integration")]),
 ]
