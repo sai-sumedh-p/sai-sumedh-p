@@ -178,7 +178,7 @@ def build(sheet, colors, title):
         frames += steps(f"b{side}{n}", marks + [(lap, marks[0][1])], lap)
     frames += steps("held", held + [(lap, 0)], lap)
 
-    # A calm pose for people who switch animations off, and for tools that show a still.
+    # The pose for tools that only show a still.
     still = pose(cell, z, 0)
     show_at, loop = SECONDS(show["parked"]), f"{SECONDS(lap)}s {SECONDS(T0)}s linear infinite"
     first = f"{SECONDS(T0)}s linear both"
@@ -187,7 +187,7 @@ def build(sheet, colors, title):
         f".ghost{{fill:none;stroke-width:{1.1 / scale:.0f};opacity:0}}.wet,.penhand,.held,.b10,.b11,.b12{{opacity:0}}"
         f".base{{transform:translateX({cell.base}px)}}.j1{{transform:rotate({still['shoulder']:.2f}deg)}}.j2{{transform:rotate({still['elbow']:.2f}deg)}}"
         f".j3{{transform:rotate({still['wrist']:.2f}deg)}}.f1{{transform:translateY({-still['spread']:.2f}px)}}.f2{{transform:translateY({still['spread']:.2f}px)}}"
-        ".env{opacity:.55}@media (prefers-reduced-motion:no-preference){"
+        ".env{opacity:.55}"
         f".base{{animation:s0 {first}}}"
         + "".join(f".{j}{{animation:{j}a {first},{j}z {loop}}}" for j in ("j1", "j2", "j3", "f1", "f2"))
         + f".k{{animation:ink 1s cubic-bezier{arm.EASE} both}}.dot{{animation:show .06s both}}"
@@ -195,7 +195,7 @@ def build(sheet, colors, title):
         f".w{{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}}.env{{animation:rise .8s {SECONDS(T0 - 0.8)}s both}}"
         f".penhand{{animation:hide .01s {show_at}s both}}.penrest{{animation:show .01s {show_at}s both}}"
         + "".join(f".b{side}{n}{{animation:b{side}{n} {SECONDS(lap)}s {SECONDS(T0)}s step-end infinite}}" for side in (0, 1) for n in range(arm.BLOCKS))
-        + f".held{{animation:held {SECONDS(lap)}s {SECONDS(T0)}s step-end infinite}}}}"
+        + f".held{{animation:held {SECONDS(lap)}s {SECONDS(T0)}s step-end infinite}}"
         "@keyframes ink{from{stroke-dashoffset:101}}@keyframes show{from{opacity:0}}@keyframes hide{from{opacity:1}to{opacity:0}}@keyframes rise{from{opacity:0}}"
         + frames)
 

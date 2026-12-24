@@ -39,18 +39,20 @@ After writing, the arm puts the pen into its stand and moves a stack of three bl
 
 ## The portrait
 
-A photo becomes a grid of about 3,800 dots, and the size of each dot follows the brightness of the photo. On light pages the dots are the shadows. On dark pages they are the highlights, because a dark sheet turns the picture inside out. A row appears when the print head passes it, so the print takes 7 seconds.
+A photo becomes a grid of about 3,800 dots, and the size of each dot follows the brightness of the photo. On light pages the dots are the shadows. On dark pages they are the highlights, because a dark sheet turns the picture inside out.
+
+The print head never stops. It prints the picture, goes over it four more times, clears it and starts again. Fresh ink glows and dries within two seconds. The head speeds up, cruises and slows down on a trapezoidal velocity profile, as an industrial axis does.
 
 ## The snake robot
 
-The snake crosses my last 26 weeks on GitHub and eats every day with a contribution. A breadth-first search finds its way from one day to the next and keeps it off its own body wherever that is possible. Every module repeats the path of the head. Engineers call this "follow the leader", and real snake robots use it to move through pipes.
+The snake crosses my last 26 weeks on GitHub and eats every day with a contribution. Then it winds back to the start while the days grow again. The route is a closed loop, so the snake never leaves the picture. A breadth-first search finds its way from one day to the next and keeps it off its own body wherever that is possible. Every module repeats the path of the head. Engineers call this "follow the leader", and real snake robots use it to move through pipes.
 
 A [GitHub Action](../.github/workflows/snake.yml) draws it again every day and saves it on the `output` branch.
 
 ## Details that are easy to miss
 
 - **Light, dark and phone.** GitHub rewrites every image rule that mentions the color scheme when a visitor forces a theme. A dark phone picture would then also show on desktops. So the phone picture comes first, has no color rule, and switches its own colors.
-- **Reduced motion.** If your device asks for less motion, the drawing stays still and shows the finished sheet.
+- **Always moving.** The drawings are loops without a pause. They also run on devices that ask for less motion.
 - **Letters are shapes.** An SVG shown as an image cannot load a web font, so every letter is drawn as an outline.
 
 ## Build it

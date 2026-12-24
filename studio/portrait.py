@@ -11,7 +11,12 @@ from lettering import Lettering, width
 
 HERE = Path(__file__).parent
 ICONS = json.loads((HERE / "icons.json").read_text(encoding="utf-8"))
-CYCLE, START, PRINTED, CLEAR, CLEARED = 22.0, 0.5, 7.5, 19.4, 21.0      # seconds
+SWEEP, SWEEPS = 5.5, 6      # seconds for one sweep of the head; a loop prints, goes over the picture four times and clears it
+CYCLE = SWEEP * SWEEPS
+WET = 1.7                   # seconds until fresh ink has dried
+FIRST_PRINT = 8.5           # the page opens with a finished picture; the first new print starts when the header has ended
+RAMP = 0.1                  # share of a sweep for speeding up, and for slowing down
+FRESH = {"light": "#00153A", "dark": "#F2F7FF"}
 LEVELS = 9          # dot sizes
 
 
@@ -60,6 +65,21 @@ def dots(grid, dark, x, y, pitch, rise):
     return out
 
 
+def glide(t):
+    """Trapezoidal velocity profile: where the head is, from 0 to 1, at a share of the sweep."""
+    if t < RAMP:
+        return t * t / (2 * RAMP * (1 - RAMP))
+    return 1 - glide(1 - t) if t > 1 - RAMP else (t - RAMP / 2) / (1 - RAMP)
+
+
+def reach(place):
+    """The other way round: when the head gets to a place."""
+    edge = glide(RAMP)
+    if place < edge:
+        return math.sqrt(2 * RAMP * (1 - RAMP) * place)
+    return 1 - reach(1 - place) if place > 1 - edge else place * (1 - RAMP) + RAMP / 2
+
+
 def press(x, y, w, h, source, both, dark):
     """The printed picture, its rails and the moving print head."""
     pitch = 4.0
@@ -67,18 +87,23 @@ def press(x, y, w, h, source, both, dark):
     columns, rows = round(w / pitch), round(h / rise)
     grid = tones(source, columns, rows)
     share = lambda t: f"{100 * t / CYCLE:.2f}%"
-    frames, picture = "", ""
-    versions = ((False, "day"), (True, "night")) if both else ((dark, "one"),)
-    seen = set()
-    for polarity, name in versions:
+    frames, picture, seen = "", "", {}
+    for polarity, name in ((False, "day"), (True, "night")) if both else ((dark, "one"),):
         rows_out = dots(grid, polarity, x, y, pitch, rise)
         picture += f'<g class="{name} no lb dot">' + "".join(g for _, g, _ in rows_out) + "</g>"
-        for at, _, j in rows_out:
-            if j not in seen:
-                seen.add(j)
-                down = START + (PRINTED - START) * (at - y) / h
-                up = CLEARED - (CLEARED - CLEAR) * (at - y) / h
-                frames += f"@keyframes q{j}{{0%,{share(down)}{{opacity:0}}{share(down + 0.06)},{share(up)}{{opacity:1}}{share(up + 0.04)},to{{opacity:0}}}}"
+        seen.update({j: at for at, _, j in rows_out})
+    for j, at in sorted(seen.items()):
+        place = (at - y) / h
+        visits = [SWEEP * (n + reach(place if n % 2 == 0 else 1 - place)) for n in range(SWEEPS)]
+        first, last = visits[0], visits[-1]
+        steps = [(0, "opacity:0"), (first, "opacity:0"), (first + 0.04, "opacity:1")]
+        for n, now in enumerate(visits[:-1]):           # every visit leaves wet ink that dries slowly
+            if n == 0 or now - visits[n - 1] > WET + 0.1:
+                steps += [(now, "stroke:var(--dry)"), (now + 0.05, "stroke:var(--fresh)")]
+            if visits[n + 1] - now > WET + 0.1:
+                steps.append((now + WET, "stroke:var(--dry)"))
+        steps += [(last - 0.02, "opacity:1;stroke:var(--dry)"), (last + 0.02, "opacity:0"), (CYCLE, "opacity:0")]
+        frames += f"@keyframes q{j}{{" + "".join(f"{share(max(0, min(CYCLE, t)))}{{{what}}}" for t, what in steps) + "}"
     names = "".join(f".q{j}{{animation-name:q{j}}}" for j in sorted(seen))
 
     left, right, top, foot = x - 12, x + w + 12, y - 4, y + h + 4
@@ -86,15 +111,15 @@ def press(x, y, w, h, source, both, dark):
     rails = (f'<path class="no lm" stroke-width="1" opacity=".5" d="{ticks}"/><path class="no lb" stroke-width="2" d="M{left} {top}V{foot}M{right} {top}V{foot}"/>')
     head = (f'<g class="bar"><path class="link lb r" stroke-width="1.8" d="M{left - 5} -4H{right + 5}V4H{left - 5}z"/>'
             f'<g class="cart"><path class="blue" d="M-15 -9h30v15h-30z"/><path class="ink" d="M-5 6h10l-3 6h-4z"/><circle class="on" cx="-7" cy="-2" r="2"/><circle class="on" cx="7" cy="-2" r="2"/></g></g>')
-    passes, a, b = 13, x + 16, x + w - 16
-    cart = "".join(f"{share(START + (PRINTED - START) * n / passes)}{{transform:translateX({a if n % 2 == 0 else b}px)}}" for n in range(passes + 1))
-    frames += (f"@keyframes bar{{0%,{share(START)}{{transform:translateY({y}px)}}{share(PRINTED)},{share(CLEAR)}{{transform:translateY({y + h}px)}}{share(CLEARED)},to{{transform:translateY({y}px)}}}}"
-               f"@keyframes cart{{0%{{transform:translateX({a}px)}}{cart}{share(CLEAR)}{{transform:translateX({b}px)}}{share(CLEARED)},to{{transform:translateX({a}px)}}}}")
+    a, b = x + 16, x + w - 16
+    spots = sorted({n * RAMP / 4 for n in range(5)} | {1 - n * RAMP / 4 for n in range(5)})
+    bar = {SWEEP * (n + t): glide(t) if n % 2 == 0 else 1 - glide(t) for n in range(SWEEPS) for t in spots}
+    frames += ("@keyframes bar{" + "".join(f"{share(t)}{{transform:translateY({y + h * place:.1f}px)}}" for t, place in sorted(bar.items())) + "}"
+               f"@keyframes cart{{from{{transform:translateX({a}px)}}to{{transform:translateX({b}px)}}}}")
     unit = 2 * 0.60 / LEVELS
     css = (".dot{stroke-linecap:round}" + "".join(f".d{n}{{stroke-width:{unit * n:.3f}}}" for n in range(1, LEVELS + 1))
            + f".bar{{transform:translateY({y + h}px)}}.cart{{transform:translateX({b}px)}}"
-           "@media (prefers-reduced-motion:no-preference){"
-           f".q{{animation:q0 {CYCLE:g}s linear infinite}}{names}.bar{{animation:bar {CYCLE:g}s linear infinite}}.cart{{animation:cart {CYCLE:g}s linear infinite}}}}")
+           f".q{{animation:q0 {CYCLE:g}s {FIRST_PRINT - CYCLE:g}s linear infinite}}{names}.bar{{animation:bar {CYCLE:g}s {FIRST_PRINT - CYCLE:g}s linear infinite}}.cart{{animation:cart .6s ease-in-out infinite alternate}}")
     return picture + rails + head, css + frames
 
 
@@ -141,8 +166,11 @@ def build(small, colors, dark=False):
         if source[3] > 648:
             raise ValueError("the card is taller than the photo")
     art, css = press(*area, source, small, dark)
+    ink_of = lambda mode: f"svg{{--dry:{(theme.DARK if mode == 'dark' else theme.LIGHT)['blue']};--fresh:{FRESH[mode]}}}"
     if small:
-        css += ".night{display:none}@media (prefers-color-scheme:dark){.night{display:inline}.day{display:none}}"
+        css += ink_of("light") + ".night{display:none}@media (prefers-color-scheme:dark){" + ink_of("dark") + ".night{display:inline}.day{display:none}}"
+    else:
+        css += ink_of("dark" if dark else "light")
     names = ". ".join(f"{group}: {', '.join(name for _, name in items)}" for group, items in SKILLS)
     used = {icon for _, items in SKILLS for icon, _ in items if icon}
     icons = "".join(f'<path id="i-{name}" d="{d}"/>' for name, d in ICONS.items() if name in used)
