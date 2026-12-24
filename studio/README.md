@@ -15,7 +15,7 @@ r^2 = x^2 + y^2 \qquad \cos\beta = \frac{L_1^2 + r^2 - L_2^2}{2 L_1 r}
 ```
 
 ```math
-\theta_1 = \operatorname{atan2}(y, x) + \beta \qquad \theta_3 = \varphi - \theta_1 - \theta_2
+\theta_1 = \mathrm{atan2}(y, x) + \beta \qquad \theta_3 = \varphi - \theta_1 - \theta_2
 ```
 
 There are two solutions, and the arm uses the one with its elbow on the right. That keeps it over the part of the name that is still to come. The elbow angle $`\theta_2`$ follows from the elbow's position, and the wrist angle $`\theta_3`$ holds the pen at a fixed angle $`\varphi`$.
