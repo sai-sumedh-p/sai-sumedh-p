@@ -172,11 +172,44 @@ def avoiding():
     return out
 
 
+def practising(ink):
+    """The learning site: a terminal, a message graph and a robot that obeys, in one browser window."""
+    out = '<rect class="link ll" x="20" y="14" width="375" height="148" rx="8"/><path class="no ll" d="M20 38H395"/>'
+    out += "".join(f'<circle class="{cls}" cx="{x}" cy="26" r="3.6"/>' for x, cls in ((34, "gold"), (46, "blue"), (58, "leafy")))
+    out += ink.text(207.5, 30, "nodetorobot.github.io", 11.5, 500, "muted", "middle")
+    # what is typed, and what the computer answers
+    out += '<rect class="ink" x="32" y="50" width="148" height="100" rx="5"/>'
+    for y in (69, 131):
+        out += f'<path class="no lo r" stroke-width="1.8" d="M42 {y - 7.5}l3.6 3.6l-3.6 3.6"/>'
+    out += ink.text(53, 69, "ros2 node list", 11.5, 500, "on")
+    for y, name in ((85, "/camera"), (100, "/brain"), (115, "/wheels")):
+        out += ink.text(42, y, name, 11.5, 400, "on")
+    out += '<rect class="on" x="53" y="122" width="6.5" height="11"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></rect>'
+    # nodes, and messages on their way
+    ways = ("M243 63C262 63 254 90 266 90", "M311 90C323 90 315 63 332 63")
+    for way in ways:
+        out += f'<path class="no lk" stroke-width="1.6" d="{way}"/>'
+        for n in range(3):
+            out += (f'<circle class="blue" r="2.7"><animateMotion path="{way}" dur="1.5s" begin="{fmt(-0.5 * n)}s" repeatCount="indefinite"/></circle>')
+    for x, y, w, name in ((193, 51, 50, "camera"), (266, 78, 45, "brain"), (332, 51, 50, "wheels")):
+        out += f'<rect class="soft lb" stroke-width="1.5" x="{x}" y="{y}" width="{w}" height="24" rx="6"/>' + ink.text(x + w / 2, y + 15.8, name, 11.5, 500, "ink", "middle")
+    # the robot drives to its goal and back
+    out += '<path class="no lb" stroke-width="1.8" d="M193 146H383"/><path class="no lk r" stroke-width="1.5" stroke-dasharray="1 5" d="M244 138H352"/>'
+    out += '<path class="no lo r" stroke-width="1.8" d="M366 146V120"/><path class="gold" d="M366 119.500h13l-4 4.500l4 4.500h-13z"/>'
+    move = 'values="0 0;104 0;104 0;0 0;0 0" keyTimes="0;.42;.5;.92;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1" dur="7s" repeatCount="indefinite"'
+    turn = 'values="0;852;852;0;0" keyTimes="0;.42;.5;.92;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1" dur="7s" repeatCount="indefinite"'
+    wheel = lambda x: (f'<g transform="translate({x} 139)"><g><circle class="dark" r="7"/><path class="no lw" stroke-width="1.5" d="M-4 0H4M0 -4V4"/>'
+                       f'<animateTransform attributeName="transform" type="rotate" {turn}/></g></g>')
+    out += ('<g><path class="body lb r" stroke-width="1.8" d="M198 134v-9q0 -4 4 -4h28q4 0 4 4v9z"/><path class="link lb r" stroke-width="1.6" d="M210 121v-8h12v8z"/>'
+            f'<circle class="blue" cx="218" cy="117" r="2.2"/>{wheel(206)}{wheel(227)}<animateTransform attributeName="transform" type="translate" {move}/></g>')
+    return out
+
+
 # ---------------------------------------------------------------- cards and buttons
 
 def card(colors, art, title, text, result, when):
     ink = Lettering()
-    drawing = art(ink) if art is instructed else art()
+    drawing = art(ink) if art in (instructed, practising) else art()
     lines = wrap(text, 14.5, 400, W - 44)
     if len(lines) > 2:
         raise ValueError(f"{title}: the text needs {len(lines)} lines")
@@ -191,6 +224,29 @@ def card(colors, art, title, text, result, when):
     return theme.svg(W, H, title, text, colors + ".lw{stroke:#fff}.lo2{stroke:#111}", ink.defs() + f'<clipPath id="c"><rect width="{W}" height="{H}" rx="8"/></clipPath><clipPath id="a"><rect width="{W}" height="{ART}"/></clipPath>',
                      f'<g clip-path="url(#c)"><rect class="sheet" width="{W}" height="{H}"/><g clip-path="url(#a)"><rect class="panel" width="{W}" height="{ART}"/>{drawing}</g></g>{body}'
                      f'<rect class="no lf" x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="7.5"/>')
+
+
+WIDE, TALL = 838, 236
+
+
+def wide_card(colors, art, title, text, result, when):
+    """The same card across both columns: the drawing on the left, the words on the right."""
+    ink = Lettering()
+    drawing, left, room = art(ink), W + 26, WIDE - W - 52
+    lines = wrap(text, 15.5, 400, room)
+    if len(lines) > 4:
+        raise ValueError(f"{title}: the text needs {len(lines)} lines")
+    body = ink.text(left, 50, title, 23, 600, "ink", tracking=-0.1)
+    for i, line in enumerate(lines):
+        body += ink.text(left, 80 + 22 * i, line, 15.5, 400, "muted")
+    body += f'<path class="no ll" d="M{left} {TALL - 45}H{WIDE - 26}"/>'
+    body += ink.text(left, TALL - 19, result, 15, 600, "blue") + ink.text(WIDE - 26, TALL - 19, when, 13.5, 400, "muted", "end")
+    if room - width(result, 15, 600) - width(when, 13.5, 400) < 12:
+        raise ValueError(f"{title}: a line is too long")
+    return theme.svg(WIDE, TALL, title, text, colors + ".lw{stroke:#fff}.lo2{stroke:#111}", ink.defs() + f'<clipPath id="c"><rect width="{WIDE}" height="{TALL}" rx="8"/></clipPath>',
+                     f'<g clip-path="url(#c)"><rect class="sheet" width="{WIDE}" height="{TALL}"/><rect class="panel" width="{W}" height="{TALL}"/>'
+                     f'<g transform="translate(0 {fmt((TALL - ART) / 2)})">{drawing}</g></g>{body}'
+                     f'<rect class="no lf" x=".5" y=".5" width="{WIDE - 1}" height="{TALL - 1}" rx="7.5"/>')
 
 
 ICONS = {

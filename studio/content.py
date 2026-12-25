@@ -19,6 +19,12 @@ STRIP = [
     ("Cycle time", "9.3 s, as on the real cell", "9.3 s, as on the real cell"),
 ]
 
+LEAD = (
+    # file, drawing, title, text, result, when: this card is as wide as two
+    "nodetorobot", "practising", "NodeToRobot",
+    "A free website that teaches ROS 2 by doing. Type real commands, write Python and C++, and repair 126 broken robots. Nothing to install.",
+    "Checked against the real ROS 2", "Dec 2026")
+
 CARDS = [
     # file, drawing, title, text, result, when
     ("robot-cell", "sorting", "Vision-guided robot cell",
