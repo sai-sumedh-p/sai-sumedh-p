@@ -21,7 +21,7 @@ STRIP = [
 
 CARDS = [
     # file, photo or drawing, title, text, result, when
-    ("nodetorobot", "nodetorobot.jpg", "NodeToRobot",
+    ("ros2-website", "nodetorobot.jpg", "NodeToRobot",
      "A free website that teaches ROS 2 with real commands, robots and physics.", "Checked against the real ROS 2", "Dec 2026"),
     ("robot-cell", "sorting", "Vision-guided robot cell",
      "A 6-axis industrial arm that palletizes, stacks and sorts parts by color and shape.", "15% faster, 0.207 mm error", "Sep 2026"),
