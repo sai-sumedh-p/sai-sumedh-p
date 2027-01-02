@@ -46,7 +46,7 @@
 |:--|:--|:--|
 | **[Fluid power and industrial automation](https://github.com/sai-sumedh-p/fluid-power-industrial-automation)** | Seven hydraulic and pneumatic circuits, from a single cylinder to three cylinders in sequence. | Automation Studio |
 | **[Industrial process automation](https://github.com/sai-sumedh-p/industrial-process-automation-codesys)** | PLC programs from this semester's course. In progress. | CODESYS |
-| **[Microcontrollers and embedded systems lab](https://github.com/sai-sumedh-p/microcontrollers-embedded-systems-lab)** | Programs for the LPC2148 microcontroller. In progress. | C, ARM7 |
+| **[Microcontrollers and embedded systems lab](https://github.com/sai-sumedh-p/microcontrollers-embedded-systems-lab)** | Seven-segment display, switch and buzzer programs for the LPC2148 microcontroller. | C, ARM7 |
 | **[Real-time operating systems](https://github.com/sai-sumedh-p/real-time-operating-systems)** | Two real-time tasks sharing one STM32 microcontroller. | C, Keil RTX5 |
 | **[NSE Analytics Lab](https://github.com/sai-sumedh-p/data-science-end-sem-project)**<br>[Live site](https://sai-sumedh-p.github.io/data-science-end-sem-project/) | Cleans 4.5 million rows of stock market data and compares machine learning models on it. The site updates itself every weekday. Team of 5. | Python, pandas, scikit-learn, GitHub Actions |
 | **[Planner 2027](https://github.com/sai-sumedh-p/planner-2027)**<br>[Live app](https://sai-sumedh-p.github.io/planner-2027/) | A free planner for students. It works offline and installs like an app. | JavaScript, Supabase |
