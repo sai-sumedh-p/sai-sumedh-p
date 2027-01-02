@@ -44,8 +44,8 @@
 | Project | What it does | Built with |
 |:--|:--|:--|
 | **[Robotics and control lab: kinematics and dynamics](https://github.com/sai-sumedh-p/robotics-control-lab)** | Forward and inverse kinematics, dynamics, trajectories and control of 2- and 3-link arms. The PID controller follows a circle to within 12 mm. | MATLAB, Simulink, Simscape |
-| **[Fluid power and industrial automation](https://github.com/sai-sumedh-p/automation-studio-fluid-power)** | Seven hydraulic and pneumatic circuits, from a single cylinder to three cylinders in sequence. | Automation Studio |
-| **[Embedded systems lab](https://github.com/sai-sumedh-p/embedded-systems-lab)** | Two real-time tasks sharing one STM32 microcontroller. | C, Keil RTX5 |
+| **[Fluid power and industrial automation](https://github.com/sai-sumedh-p/fluid-power-industrial-automation)** | Seven hydraulic and pneumatic circuits, from a single cylinder to three cylinders in sequence. | Automation Studio |
+| **[Real-time operating systems](https://github.com/sai-sumedh-p/real-time-operating-systems)** | Two real-time tasks sharing one STM32 microcontroller. | C, Keil RTX5 |
 | **[NSE Analytics Lab](https://github.com/sai-sumedh-p/data-science-end-sem-project)**<br>[Live site](https://sai-sumedh-p.github.io/data-science-end-sem-project/) | Cleans 4.5 million rows of stock market data and compares machine learning models on it. The site updates itself every weekday. Team of 5. | Python, pandas, scikit-learn, GitHub Actions |
 | **[Planner 2027](https://github.com/sai-sumedh-p/planner-2027)**<br>[Live app](https://sai-sumedh-p.github.io/planner-2027/) | A free planner for students. It works offline and installs like an app. | JavaScript, Supabase |
 | **Crop leaf disease detection** | Finds leaf disease in plant photos and recommends a treatment. | Python, OpenCV |
