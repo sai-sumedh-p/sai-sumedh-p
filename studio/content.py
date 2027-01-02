@@ -19,14 +19,10 @@ STRIP = [
     ("Cycle time", "9.3 s, as on the real cell", "9.3 s, as on the real cell"),
 ]
 
-LEAD = (
-    # file, photo or drawing, title, text, result, when: this card is as wide as two
-    "nodetorobot", "nodetorobot.jpg", "NodeToRobot",
-    "A free website that teaches ROS 2 by doing. Type real commands, write Python and C++, and repair 126 broken robots. Nothing to install.",
-    "Checked against the real ROS 2", "Dec 2026")
-
 CARDS = [
     # file, photo or drawing, title, text, result, when
+    ("nodetorobot", "nodetorobot.jpg", "NodeToRobot",
+     "A free website that teaches ROS 2 with real commands, robots and physics.", "Checked against the real ROS 2", "Dec 2026"),
     ("robot-cell", "sorting", "Vision-guided robot cell",
      "A 6-axis industrial arm that palletizes, stacks and sorts parts by color and shape.", "15% faster, 0.207 mm error", "Sep 2026"),
     ("crop-vehicle", "crop-vehicle.jpg", "Crop-spraying ground vehicle",
@@ -35,6 +31,8 @@ CARDS = [
      "A 3D-printed SO-ARM101 that turns camera images and instructions into actions.", "Final review, March 2027", "In progress"),
     ("obstacle-avoidance", "obstacle-avoidance.jpg", "Dynamic obstacle avoidance",
      "A TurtleBot3 that learns to plan its own path while the obstacles keep moving.", "Deep reinforcement learning", "In progress"),
+    ("control-lab", "circling", "Robotics and control lab",
+     "Kinematics, dynamics and control of 2- and 3-link arms in MATLAB and Simulink.", "Joints within 0.12 degrees", "2026"),
 ]
 
 BUTTONS = [

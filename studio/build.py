@@ -7,7 +7,7 @@ import cards
 import header
 import portrait
 import theme
-from content import BUTTONS, CARDS, LEAD
+from content import BUTTONS, CARDS
 
 
 def main(folder):
@@ -29,12 +29,8 @@ def main(folder):
                   f"fastest joint {max(fastest[0].values()):.0f} deg/s")
 
     (folder / "portrait-mobile.svg").write_text(portrait.build(True, theme.both()), encoding="utf-8")
-    lead, art, *words = LEAD
-    short = [words[0], "A free website that teaches ROS 2 with real commands, robots and physics.", *words[2:]]
-    (folder / f"card-{lead}-mobile.svg").write_text(cards.card(theme.both(), art.replace(".jpg", "-mobile.jpg"), *short), encoding="utf-8")
     for theme_name, colors in (("light", theme.rules(theme.LIGHT)), ("dark", theme.rules(theme.DARK))):
         (folder / f"portrait-{theme_name}.svg").write_text(portrait.build(False, colors, theme_name == "dark"), encoding="utf-8")
-        (folder / f"card-{lead}-{theme_name}.svg").write_text(cards.wide_card(colors, LEAD[1], *LEAD[2:]), encoding="utf-8")
         for name, art, *words in CARDS:
             (folder / f"card-{name}-{theme_name}.svg").write_text(cards.card(colors, art, *words), encoding="utf-8")
         for name, label, icon, first in BUTTONS:

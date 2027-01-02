@@ -208,6 +208,39 @@ def practising(ink):
     return out
 
 
+def circling(ink):
+    """A 2-link arm draws a circle. The curves are the joint angles that it needs, from its inverse kinematics."""
+    bx, by, size, steps, time = 46, 142, 138, 72, 6
+    poses = []
+    for k in range(steps + 1):
+        t = 2 * math.pi * k / steps
+        x, y = 1.0 + 0.25 * math.cos(t), 0.33 + 0.25 * math.sin(t)
+        r2 = x * x + y * y
+        t2 = -math.acos(r2 / 1.62 - 1)          # both links are 0.9 long, elbow up
+        poses.append((math.atan2(y, x) - t2 / 2, t2, bx + size * x, by - size * y))
+    out = f'<path class="no lb" stroke-width="2" d="M16 {by + 14}H240"/>'
+    out += f'<circle class="no lm" stroke-width="1.6" stroke-dasharray="3 5" cx="{fmt(bx + size)}" cy="{fmt(by - 0.33 * size)}" r="{fmt(0.25 * size)}"/>'
+    length = 2 * math.pi * 0.25 * size
+    out += (f'<path class="no lo r" stroke-width="2.6" stroke-dasharray="{fmt(length)}" d="M' + "L".join(f"{fmt(p[2])} {fmt(p[3])}" for p in poses) + '">'
+            f'<animate attributeName="stroke-dashoffset" values="{fmt(length)};0" dur="{time}s" repeatCount="indefinite"/></path>')
+    spin = lambda i: (f'<animateTransform attributeName="transform" type="rotate" values="' + ";".join(f"{-math.degrees(p[i]):.2f}" for p in poses)
+                      + f'" dur="{time}s" repeatCount="indefinite"/>')
+    link = theme.capsule(0.9 * size, 8.5, 7)
+    out += (f'<path class="body lb r" stroke-width="2" d="M{bx - 20} {by + 14}V{by + 5}q0 -3 3 -3h34q3 0 3 3v9z"/><g transform="translate({bx} {by})">'
+            f'<g transform="rotate({-math.degrees(poses[0][0]):.2f})">{spin(0)}<path class="link lb r" stroke-width="2" d="{link}"/>'
+            f'<g transform="translate({fmt(0.9 * size)} 0)"><g transform="rotate({-math.degrees(poses[0][1]):.2f})">{spin(1)}<path class="link lb r" stroke-width="2" d="{link}"/>'
+            f'<circle class="gold" cx="{fmt(0.9 * size)}" r="4.5"/></g><circle class="dark" r="5"/></g></g><circle class="dark" r="5.5"/></g>')
+    x0, wide = 268, 122
+    for i, (name, top) in enumerate((("Joint 1", 18), ("Joint 2", 96))):
+        low, high = min(p[i] for p in poses), max(p[i] for p in poses)
+        ys = [top + 52 - 30 * (p[i] - low) / (high - low) for p in poses]
+        out += ink.text(x0, top + 9, name, 12.5, 500, "muted") + f'<path class="no lk" stroke-width="1.4" d="M{x0} {top + 16}V{top + 60}H{x0 + wide}"/>'
+        out += '<path class="no lb r" stroke-width="2.2" d="M' + "L".join(f"{fmt(x0 + wide * k / steps)} {fmt(y)}" for k, y in enumerate(ys)) + '"/>'
+        out += (f'<circle class="gold" r="4" cx="{x0}" cy="{fmt(ys[0])}"><animate attributeName="cx" values="{x0};{x0 + wide}" dur="{time}s" repeatCount="indefinite"/>'
+                f'<animate attributeName="cy" values="{";".join(fmt(y) for y in ys)}" dur="{time}s" repeatCount="indefinite"/></circle>')
+    return out
+
+
 # ---------------------------------------------------------------- cards and buttons
 
 def photo(name, height=PICTURE):
@@ -221,7 +254,7 @@ def picture(art, ink, height=PICTURE):
     if art.endswith(".jpg"):
         return photo(art, height)
     drawing = globals()[art]
-    drawing = drawing(ink) if drawing in (instructed, practising) else drawing()
+    drawing = drawing(ink) if drawing in (instructed, practising, circling) else drawing()
     return f'<g transform="translate(0 {fmt((height - ART) / 2)})">{drawing}</g>' if height != ART else drawing
 
 
@@ -242,28 +275,6 @@ def card(colors, art, title, text, result, when):
     return theme.svg(W, H, title, text, colors + ".lw{stroke:#fff}.lo2{stroke:#111}", ink.defs() + f'<clipPath id="c"><rect width="{W}" height="{H}" rx="8"/></clipPath><clipPath id="a"><rect width="{W}" height="{PICTURE}"/></clipPath>',
                      f'<g clip-path="url(#c)"><rect class="sheet" width="{W}" height="{H}"/><g clip-path="url(#a)"><rect class="panel" width="{W}" height="{PICTURE}"/>{drawing}</g></g>{body}'
                      f'<rect class="no lf" x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="7.5"/>')
-
-
-WIDE, TALL = 838, 236
-
-
-def wide_card(colors, art, title, text, result, when):
-    """The same card across both columns: the drawing on the left, the words on the right."""
-    ink = Lettering()
-    drawing, left, room = picture(art, ink, TALL), W + 26, WIDE - W - 52
-    lines = wrap(text, 15.5, 400, room)
-    if len(lines) > 4:
-        raise ValueError(f"{title}: the text needs {len(lines)} lines")
-    body = ink.text(left, 50, title, 23, 600, "ink", tracking=-0.1)
-    for i, line in enumerate(lines):
-        body += ink.text(left, 80 + 22 * i, line, 15.5, 400, "muted")
-    body += f'<path class="no ll" d="M{left} {TALL - 45}H{WIDE - 26}"/>'
-    body += ink.text(left, TALL - 19, result, 15, 600, "blue") + ink.text(WIDE - 26, TALL - 19, when, 13.5, 400, "muted", "end")
-    if room - width(result, 15, 600) - width(when, 13.5, 400) < 12:
-        raise ValueError(f"{title}: a line is too long")
-    return theme.svg(WIDE, TALL, title, text, colors + ".lw{stroke:#fff}.lo2{stroke:#111}", ink.defs() + f'<clipPath id="c"><rect width="{WIDE}" height="{TALL}" rx="8"/></clipPath>',
-                     f'<g clip-path="url(#c)"><rect class="sheet" width="{WIDE}" height="{TALL}"/><rect class="panel" width="{W}" height="{TALL}"/>{drawing}</g>{body}'
-                     f'<rect class="no lf" x=".5" y=".5" width="{WIDE - 1}" height="{TALL - 1}" rx="7.5"/>')
 
 
 ICONS = {
