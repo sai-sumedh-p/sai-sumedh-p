@@ -71,6 +71,7 @@ All words are in [`content.py`](content.py). The program stops if a text no long
 | [`portrait.py`](portrait.py) | The printed portrait and the list of tools |
 | [`snake.py`](snake.py) | The snake robot |
 | [`cards.py`](cards.py) | Project cards and buttons |
+| [`photos`](photos) | The pictures on the project cards, cropped to fit |
 | [`scenes.py`](scenes.py), [`repos.py`](repos.py) | Pictures for my other repositories |
 | [`lettering.py`](lettering.py) | Text to outlines, with kerning |
 | [`theme.py`](theme.py) | Colors and shared shapes |

@@ -1,11 +1,14 @@
 """Project cards and link buttons."""
+import base64
 import math
+from pathlib import Path
 
 import theme
 from arm import Cell
 from lettering import Lettering, width, wrap
 
-W, ART, H = 415, 176, 318
+# A drawing is ART high. It sits in the middle of the picture area, which is PICTURE high.
+W, ART, PICTURE, H = 415, 176, 216, 358
 
 
 def fmt(v):
@@ -207,22 +210,37 @@ def practising(ink):
 
 # ---------------------------------------------------------------- cards and buttons
 
+def photo(name, height=PICTURE):
+    """A photo that fills the picture area. It is part of the file, because an SVG shown as an image cannot load others."""
+    data = base64.b64encode((Path(__file__).parent / "photos" / name).read_bytes()).decode()
+    return f'<image width="{W}" height="{height}" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{data}"/>'
+
+
+def picture(art, ink, height=PICTURE):
+    """A card shows a photo from the photos folder, or one of the drawings above."""
+    if art.endswith(".jpg"):
+        return photo(art, height)
+    drawing = globals()[art]
+    drawing = drawing(ink) if drawing in (instructed, practising) else drawing()
+    return f'<g transform="translate(0 {fmt((height - ART) / 2)})">{drawing}</g>' if height != ART else drawing
+
+
 def card(colors, art, title, text, result, when):
     ink = Lettering()
-    drawing = art(ink) if art in (instructed, practising) else art()
+    drawing = picture(art, ink)
     lines = wrap(text, 14.5, 400, W - 44)
     if len(lines) > 2:
         raise ValueError(f"{title}: the text needs {len(lines)} lines")
-    body = ink.text(22, ART + 33, title, 19, 600, "ink", tracking=-0.1)
+    body = ink.text(22, PICTURE + 33, title, 19, 600, "ink", tracking=-0.1)
     for i, line in enumerate(lines):
-        body += ink.text(22, ART + 58 + 20 * i, line, 14.5, 400, "muted")
+        body += ink.text(22, PICTURE + 58 + 20 * i, line, 14.5, 400, "muted")
     body += f'<path class="no ll" d="M22 {H - 41}H{W - 22}"/>'
     body += ink.text(22, H - 17, result, 14.5, 600, "blue") + ink.text(W - 22, H - 17, when, 13.5, 400, "muted", "end")
     room = W - 44 - width(result, 14.5, 600) - width(when, 13.5, 400)
     if room < 12 or width(title, 19, 600) > W - 44:
         raise ValueError(f"{title}: a line is too long")
-    return theme.svg(W, H, title, text, colors + ".lw{stroke:#fff}.lo2{stroke:#111}", ink.defs() + f'<clipPath id="c"><rect width="{W}" height="{H}" rx="8"/></clipPath><clipPath id="a"><rect width="{W}" height="{ART}"/></clipPath>',
-                     f'<g clip-path="url(#c)"><rect class="sheet" width="{W}" height="{H}"/><g clip-path="url(#a)"><rect class="panel" width="{W}" height="{ART}"/>{drawing}</g></g>{body}'
+    return theme.svg(W, H, title, text, colors + ".lw{stroke:#fff}.lo2{stroke:#111}", ink.defs() + f'<clipPath id="c"><rect width="{W}" height="{H}" rx="8"/></clipPath><clipPath id="a"><rect width="{W}" height="{PICTURE}"/></clipPath>',
+                     f'<g clip-path="url(#c)"><rect class="sheet" width="{W}" height="{H}"/><g clip-path="url(#a)"><rect class="panel" width="{W}" height="{PICTURE}"/>{drawing}</g></g>{body}'
                      f'<rect class="no lf" x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="7.5"/>')
 
 
@@ -232,7 +250,7 @@ WIDE, TALL = 838, 236
 def wide_card(colors, art, title, text, result, when):
     """The same card across both columns: the drawing on the left, the words on the right."""
     ink = Lettering()
-    drawing, left, room = art(ink), W + 26, WIDE - W - 52
+    drawing, left, room = picture(art, ink, TALL), W + 26, WIDE - W - 52
     lines = wrap(text, 15.5, 400, room)
     if len(lines) > 4:
         raise ValueError(f"{title}: the text needs {len(lines)} lines")
@@ -244,8 +262,7 @@ def wide_card(colors, art, title, text, result, when):
     if room - width(result, 15, 600) - width(when, 13.5, 400) < 12:
         raise ValueError(f"{title}: a line is too long")
     return theme.svg(WIDE, TALL, title, text, colors + ".lw{stroke:#fff}.lo2{stroke:#111}", ink.defs() + f'<clipPath id="c"><rect width="{WIDE}" height="{TALL}" rx="8"/></clipPath>',
-                     f'<g clip-path="url(#c)"><rect class="sheet" width="{WIDE}" height="{TALL}"/><rect class="panel" width="{W}" height="{TALL}"/>'
-                     f'<g transform="translate(0 {fmt((TALL - ART) / 2)})">{drawing}</g></g>{body}'
+                     f'<g clip-path="url(#c)"><rect class="sheet" width="{WIDE}" height="{TALL}"/><rect class="panel" width="{W}" height="{TALL}"/>{drawing}</g>{body}'
                      f'<rect class="no lf" x=".5" y=".5" width="{WIDE - 1}" height="{TALL - 1}" rx="7.5"/>')
 
 

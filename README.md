@@ -32,24 +32,26 @@
 ## Selected work
 
 <p align="center">
-  <a href="https://github.com/sai-sumedh-p/nodetorobot"><picture><source media="(max-width: 600px)" srcset="assets/card-nodetorobot-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/card-nodetorobot-dark.svg"><img src="assets/card-nodetorobot-light.svg" width="838" alt="NodeToRobot. A free website that teaches ROS 2 by doing. Type real commands, write Python and C++, and repair 126 broken robots. Nothing to install. Checked against the real ROS 2. December 2026."></picture></a>
+  <a href="https://github.com/sai-sumedh-p/nodetorobot"><picture><source media="(max-width: 600px)" srcset="assets/card-nodetorobot-mobile.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/card-nodetorobot-dark.svg"><img src="assets/card-nodetorobot-light.svg" width="838" alt="NodeToRobot. A free website that teaches ROS 2 by doing. Type real commands, write Python and C++, and repair 126 broken robots. Nothing to install. Checked against the real ROS 2. December 2026. The picture shows the website, with a small robot in the simulator."></picture></a>
   <a href="https://sai-sumedh-p.github.io/portfolio_website/#robot-cell"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-robot-cell-dark.svg"><img src="assets/card-robot-cell-light.svg" width="415" alt="Vision-guided robot cell. A 6-axis industrial arm that palletizes, stacks and sorts parts by color and shape. 15% faster, 0.207 mm error. September 2026."></picture></a>
-  <a href="https://sai-sumedh-p.github.io/portfolio_website/#crop-vehicle"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-crop-vehicle-dark.svg"><img src="assets/card-crop-vehicle-light.svg" width="415" alt="Crop-spraying ground vehicle. Built from the frame up, with a centrifugal sprayer designed from scratch. Working in 2 print iterations. July 2026."></picture></a>
-  <a href="https://github.com/sai-sumedh-p/so101-vla-ros2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-vla-arm-dark.svg"><img src="assets/card-vla-arm-light.svg" width="415" alt="Vision-language-action arm. A 3D-printed SO-ARM101 that turns camera images and instructions into actions. Final review in March 2027. In progress."></picture></a>
-  <a href="https://sai-sumedh-p.github.io/portfolio_website/ongoing.html#turtlebot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-obstacle-avoidance-dark.svg"><img src="assets/card-obstacle-avoidance-light.svg" width="415" alt="Dynamic obstacle avoidance. A TurtleBot3 that learns to plan its own path while the obstacles keep moving. Deep reinforcement learning. In progress."></picture></a>
+  <a href="https://sai-sumedh-p.github.io/portfolio_website/#crop-vehicle"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-crop-vehicle-dark.svg"><img src="assets/card-crop-vehicle-light.svg" width="415" alt="Crop-spraying ground vehicle. Built from the frame up, with a centrifugal sprayer designed from scratch. Working in 2 print iterations. July 2026. The photo shows the vehicle with both spray arms spread."></picture></a>
+  <a href="https://github.com/sai-sumedh-p/so101-vla-ros2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-vla-arm-dark.svg"><img src="assets/card-vla-arm-light.svg" width="415" alt="Vision-language-action arm. A 3D-printed SO-ARM101 that turns camera images and instructions into actions. Final review in March 2027. In progress. The picture shows the parts of the arm, laid out for 3D printing."></picture></a>
+  <a href="https://sai-sumedh-p.github.io/portfolio_website/ongoing.html#turtlebot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-obstacle-avoidance-dark.svg"><img src="assets/card-obstacle-avoidance-light.svg" width="415" alt="Dynamic obstacle avoidance. A TurtleBot3 that learns to plan its own path while the obstacles keep moving. Deep reinforcement learning. In progress. The picture shows what the robot sees in simulation: camera view, labeled floor and obstacles, and laser scan."></picture></a>
 </p>
 
 ## More projects
 
 | Project | What it does | Built with |
 |:--|:--|:--|
-| **[Robotics and control lab](https://github.com/sai-sumedh-p/embedded)** | Kinematics, dynamics and control of 2- and 3-link arms. The PID controller follows a circle to within 12 mm. | MATLAB, Simulink, Simscape |
+| **[Robotics and control lab: kinematics and dynamics](https://github.com/sai-sumedh-p/robotics-control-lab)** | Forward and inverse kinematics, dynamics, trajectories and control of 2- and 3-link arms. The PID controller follows a circle to within 12 mm. | MATLAB, Simulink, Simscape |
 | **[NSE Analytics Lab](https://github.com/sai-sumedh-p/data-science-end-sem-project)**<br>[Live site](https://sai-sumedh-p.github.io/data-science-end-sem-project/) | Cleans 4.5 million rows of stock market data and compares machine learning models on it. The site updates itself every weekday. Team of 5. | Python, pandas, scikit-learn, GitHub Actions |
 | **[Planner 2027](https://github.com/sai-sumedh-p/planner-2027)**<br>[Live app](https://sai-sumedh-p.github.io/planner-2027/) | A free planner for students. It works offline and installs like an app. | JavaScript, Supabase |
 | **Crop leaf disease detection** | Finds leaf disease in plant photos and recommends a treatment. | Python, OpenCV |
 | **Diesel engine, reverse engineered** | A real Tata 207 piston and crank assembly, measured and rebuilt as an animated CAD model. | AutoCAD, Fusion 360 |
 
 ## Recognition
+
+<p align="center"><img src="assets/nitiquest-pitch.webp" width="838" alt="Pitching Panoptic X on stage at NitiQuest 2026. The slide says: We are transforming agriculture from rigid, expensive machinery into a flexible, modular ecosystem."></p>
 
 - **Top 2 of 1,400+ teams, NitiQuest 2026.** A national pitching challenge with teams from 400+ campuses. Also won Best Idea in Automation and Robotics, for a farming rover offered as a service.
 - **2nd place, ICSRF 2025 Hackathon.** An INR 50,000 grant for a medical kiosk. I led the CAD and the 3D-printed prototype.

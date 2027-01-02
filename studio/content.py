@@ -20,20 +20,20 @@ STRIP = [
 ]
 
 LEAD = (
-    # file, drawing, title, text, result, when: this card is as wide as two
-    "nodetorobot", "practising", "NodeToRobot",
+    # file, photo or drawing, title, text, result, when: this card is as wide as two
+    "nodetorobot", "nodetorobot.jpg", "NodeToRobot",
     "A free website that teaches ROS 2 by doing. Type real commands, write Python and C++, and repair 126 broken robots. Nothing to install.",
     "Checked against the real ROS 2", "Dec 2026")
 
 CARDS = [
-    # file, drawing, title, text, result, when
+    # file, photo or drawing, title, text, result, when
     ("robot-cell", "sorting", "Vision-guided robot cell",
      "A 6-axis industrial arm that palletizes, stacks and sorts parts by color and shape.", "15% faster, 0.207 mm error", "Sep 2026"),
-    ("crop-vehicle", "sprayer", "Crop-spraying ground vehicle",
+    ("crop-vehicle", "crop-vehicle.jpg", "Crop-spraying ground vehicle",
      "Built from the frame up, with a centrifugal sprayer designed from scratch.", "Working in 2 print iterations", "Jul 2026"),
-    ("vla-arm", "instructed", "Vision-language-action arm",
+    ("vla-arm", "vla-arm.jpg", "Vision-language-action arm",
      "A 3D-printed SO-ARM101 that turns camera images and instructions into actions.", "Final review, March 2027", "In progress"),
-    ("obstacle-avoidance", "avoiding", "Dynamic obstacle avoidance",
+    ("obstacle-avoidance", "obstacle-avoidance.jpg", "Dynamic obstacle avoidance",
      "A TurtleBot3 that learns to plan its own path while the obstacles keep moving.", "Deep reinforcement learning", "In progress"),
 ]
 
